@@ -6,28 +6,40 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="Portal informasi dan layanan resmi Media Center Yasira - MTsS Raudhotushibyan, Nagrak, Sukabumi.">
 <title>Media Center Yasira - MTs Raudhotushibyan</title>
+<link rel="icon" type="image/png" href="https://static.wixstatic.com/media/36982b_11f570f50d33410598bc66431820c4a1~mv2.png/v1/fill/w_105,h_105,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202023-10-22%20at%2009_23_edite.png">
 <style>
   :root {
     --primary: #0f766e;
     --primary-light: #14b8a6;
     --bg-outer: #e2e8f0;
     --bg-app: #f4f7f6;
-    --card-bg: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-soft: #e2e8f0;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
     --nav-h: 64px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     background: var(--bg-outer);
-    color: var(--text-main);
+    color: var(--text);
     line-height: 1.4;
     overflow-x: hidden;
   }
-  .app-shell {
+
+  .app {
     width: 100%;
     max-width: 480px;
     min-height: 100vh;
@@ -37,35 +49,40 @@
     padding-bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 0 36px rgba(15, 23, 42, 0.08);
   }
-  .app-header {
-    background: linear-gradient(135deg, #0d9488 0%, #0f766e 52%, #134e4a 100%);
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 55%, #134e4a 100%);
     color: #fff;
-    padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 36px;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 38px;
     border-bottom-left-radius: 26px;
     border-bottom-right-radius: 26px;
     box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.34);
     position: relative;
     overflow: hidden;
   }
-  .app-header::before {
+
+  .header::before {
     content: "";
     position: absolute;
-    top: -42px;
+    top: -40px;
     right: -36px;
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.09);
     pointer-events: none;
   }
-  .header-meta {
+
+  .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     position: relative;
     z-index: 2;
   }
+
   .date-pill {
     display: inline-flex;
     align-items: center;
@@ -77,9 +94,21 @@
     padding: 4px 10px;
     border-radius: 99px;
   }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #5eead4; flex-shrink: 0; }
-  .header-actions { display: flex; gap: 7px; }
-  .header-icon-btn {
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5eead4;
+    flex-shrink: 0;
+  }
+
+  .top-btns {
+    display: flex;
+    gap: 7px;
+  }
+
+  .top-btn {
     width: 34px;
     height: 34px;
     border-radius: 10px;
@@ -90,15 +119,25 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
   }
-  .header-icon-btn:active { transform: scale(0.92); }
-  .brand-row { display: flex; align-items: center; gap: 13px; position: relative; z-index: 2; }
-  .logo-badge {
+
+  .top-btn:active {
+    transform: scale(0.92);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-box {
     width: 56px;
     height: 56px;
     background: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.6);
     border-radius: 15px;
     padding: 4px;
     display: flex;
@@ -107,7 +146,15 @@
     flex-shrink: 0;
     overflow: hidden;
   }
-  .logo-badge img { width: 100%; height: 100%; object-fit: contain; border-radius: 11px; display: block; }
+
+  .logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 11px;
+    display: block;
+  }
+
   .logo-fallback {
     display: none;
     width: 100%;
@@ -120,24 +167,40 @@
     align-items: center;
     justify-content: center;
   }
-  .brand-text { min-width: 0; }
-  .brand-text h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
-  .brand-text p { font-size: 0.76rem; color: #ccfbf1; margin-top: 2px; font-weight: 500; }
 
-  .social-strip {
+  .brand-info {
+    min-width: 0;
+  }
+
+  .brand-info h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .brand-info p {
+    font-size: 0.76rem;
+    color: #ccfbf1;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* ===== MEDIA SOSIAL ===== */
+  .socials {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    margin: -20px 16px 16px;
-    background: var(--card-bg);
+    margin: -22px 16px 16px;
+    background: var(--card);
     padding: 9px 11px;
     border-radius: 17px;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
     position: relative;
     z-index: 5;
   }
-  .social-btn {
+
+  .social {
     flex: 1;
     min-width: 0;
     max-width: 46px;
@@ -151,25 +214,38 @@
     box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
     transition: transform 0.15s ease;
   }
-  .social-btn:active { transform: scale(0.92); }
-  .soc-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-  .soc-fb { background: #1877f2; }
-  .soc-tw { background: #0f172a; }
-  .soc-yt { background: #ff0000; }
-  .soc-tt { background: #111827; }
-  .soc-wa { background: #25d366; }
 
-  .section-wrap { padding: 0 16px; margin-bottom: 16px; }
-  #layanan { scroll-margin-top: 14px; }
-  .section-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+  .social:active {
+    transform: scale(0.92);
+  }
+
+  .s-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .s-fb { background: #1877f2; }
+  .s-x  { background: #0f172a; }
+  .s-yt { background: #ff0000; }
+  .s-tt { background: #111827; }
+  .s-wa { background: #25d366; }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 0 16px;
+    margin-bottom: 16px;
+  }
+
+  #layanan {
+    scroll-margin-top: 14px;
+  }
+
+  .section-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
   }
-  .section-badge {
+
+  .pill {
     font-size: 0.68rem;
     background: #ccfbf1;
     color: #0f766e;
@@ -178,7 +254,8 @@
     font-weight: 700;
   }
 
-  .banner-slider {
+  /* ===== SLIDER SOROTAN ===== */
+  .slider {
     display: flex;
     gap: 11px;
     overflow-x: auto;
@@ -187,28 +264,36 @@
     scrollbar-width: none;
     padding-bottom: 4px;
   }
-  .banner-slider::-webkit-scrollbar { display: none; }
-  .info-card {
+
+  .slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide-card {
     flex: 0 0 85%;
     min-height: 104px;
     scroll-snap-align: start;
     border-radius: 18px;
     padding: 15px 16px;
     color: #fff;
+    text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    text-decoration: none;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
-    transition: transform 0.15s ease;
   }
-  .info-card > div:first-child { flex: 1; min-width: 0; }
-  .info-card:active { transform: scale(0.98); }
-  .card-teal { background: linear-gradient(135deg, #0d9488, #0284c7); }
-  .card-amber { background: linear-gradient(135deg, #d97706, #ea580c); }
-  .card-indigo { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
-  .info-tag {
+
+  .slide-card:active {
+    transform: scale(0.98);
+  }
+
+  .slide-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .slide-tag {
     display: inline-block;
     font-size: 0.62rem;
     font-weight: 700;
@@ -218,20 +303,43 @@
     border-radius: 6px;
     margin-bottom: 5px;
   }
-  .info-card h3 { font-size: 0.94rem; font-weight: 700; line-height: 1.25; margin-bottom: 3px; }
-  .info-card p { font-size: 0.72rem; opacity: 0.95; line-height: 1.3; }
-  .info-illus {
+
+  .slide-card h3 {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+
+  .slide-card p {
+    font-size: 0.72rem;
+    opacity: 0.95;
+    line-height: 1.3;
+  }
+
+  .slide-icon {
     width: 48px;
     height: 48px;
-    background: rgba(255, 255, 255, 0.2);
     border-radius: 14px;
+    background: rgba(255, 255, 255, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
-  .slider-dot {
+
+  .c-teal   { background: linear-gradient(135deg, #0d9488, #0284c7); }
+  .c-amber  { background: linear-gradient(135deg, #d97706, #ea580c); }
+  .c-indigo { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .dot {
     width: 7px;
     height: 7px;
     border-radius: 99px;
@@ -241,29 +349,52 @@
     padding: 0;
     transition: width 0.2s ease, background 0.2s ease;
   }
-  .slider-dot.active { width: 20px; background: var(--primary); }
 
-  .search-box { position: relative; margin-bottom: 12px; }
-  .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-  .search-input {
+  .dot.active {
+    width: 20px;
+    background: var(--primary);
+  }
+
+  /* ===== PENCARIAN ===== */
+  .search {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .search-ico {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search input {
     width: 100%;
-    border: 1px solid var(--border-soft);
-    background: var(--card-bg);
-    color: var(--text-main);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
     font-size: 0.83rem;
-    padding: 10px 38px 10px 38px;
+    padding: 10px 38px;
     border-radius: 13px;
     outline: none;
     -webkit-appearance: none;
     appearance: none;
   }
-  .search-input::-webkit-search-cancel-button,
-  .search-input::-webkit-search-decoration {
+
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration {
     -webkit-appearance: none;
     appearance: none;
     display: none;
   }
-  .search-input:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16); }
+
+  .search input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+  }
+
   .search-clear {
     position: absolute;
     right: 7px;
@@ -282,32 +413,43 @@
     font-size: 1rem;
     line-height: 1;
   }
-  .search-clear.visible { display: inline-flex; }
 
-  .app-grid {
+  .search-clear.show {
+    display: inline-flex;
+  }
+
+  /* ===== GRID 4x4 ALA IOS ===== */
+  .grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px 6px;
-    background: var(--card-bg);
+    background: var(--card);
     padding: 18px 10px;
     border-radius: 22px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   }
-  .app-item {
+
+  .tile {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     text-decoration: none;
-    color: var(--text-main);
+    color: var(--text);
     min-width: 0;
     padding: 2px 1px;
     transition: transform 0.15s ease;
   }
-  .app-item.is-hidden { display: none; }
-  .app-item[aria-disabled="true"] { opacity: 0.62; cursor: pointer; }
-  .app-item:active { transform: scale(0.9); }
-  .icon-box {
+
+  .tile.hidden {
+    display: none;
+  }
+
+  .tile:active {
+    transform: scale(0.9);
+  }
+
+  .squircle {
     width: 52px;
     height: 52px;
     border-radius: 14px;
@@ -320,7 +462,8 @@
     border: 1px solid rgba(255, 255, 255, 0.42);
     box-shadow: 0 6px 12px -4px rgba(15, 23, 42, 0.22);
   }
-  .icon-box::after {
+
+  .squircle::after {
     content: "";
     position: absolute;
     top: 0;
@@ -332,7 +475,13 @@
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
     pointer-events: none;
   }
-  .badge-notif {
+
+  .squircle svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
     position: absolute;
     top: -5px;
     right: -6px;
@@ -346,8 +495,12 @@
     z-index: 2;
     pointer-events: none;
   }
-  .badge-notif.open { background: #15803d; }
-  .app-label {
+
+  .badge.open {
+    background: #15803d;
+  }
+
+  .tile-label {
     font-size: 0.64rem;
     font-weight: 600;
     line-height: 1.24;
@@ -359,23 +512,28 @@
     -webkit-box-orient: vertical;
     overflow-wrap: break-word;
   }
-  .empty-state {
+
+  .empty {
     display: none;
     grid-column: 1 / -1;
     text-align: center;
     padding: 20px 10px;
-    color: var(--text-muted);
+    color: var(--muted);
     font-size: 0.83rem;
   }
-  .empty-state.visible { display: block; }
-  .btn-reset {
+
+  .empty.show {
+    display: block;
+  }
+
+  .btn-primary {
     margin-top: 8px;
     border: none;
     background: var(--primary);
     color: #fff;
     font-size: 0.76rem;
     font-weight: 600;
-    padding: 7px 13px;
+    padding: 7px 14px;
     border-radius: 9px;
     cursor: pointer;
   }
@@ -397,9 +555,10 @@
   .g-sky     { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
   .g-daring  { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
 
-  .help-banner {
-    background: var(--card-bg);
-    border: 1px solid var(--border-soft);
+  /* ===== BANTUAN CEK LINK ===== */
+  .help-card {
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 15px;
     padding: 11px 13px;
     display: flex;
@@ -407,9 +566,21 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .help-banner-text { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; }
-  .help-banner-text strong { display: block; color: var(--text-main); font-size: 0.77rem; margin-bottom: 1px; }
-  .help-banner-btn {
+
+  .help-text {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .help-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.77rem;
+    margin-bottom: 1px;
+  }
+
+  .help-btn {
     flex-shrink: 0;
     border: 1px solid rgba(15, 118, 110, 0.28);
     background: #f0fdfa;
@@ -420,10 +591,8 @@
     border-radius: 9px;
     cursor: pointer;
   }
-  .help-banner-btn:active { transform: scale(0.95); }
 
-  .app-footer { display: none; }
-
+  /* ===== NAVIGASI BAWAH ===== */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -435,28 +604,33 @@
     height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     background: rgba(255, 255, 255, 0.97);
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
     z-index: 40;
   }
-  .nav-item {
+
+  .nav-link {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    color: var(--text-muted);
+    color: var(--muted);
     text-decoration: none;
     font-size: 0.65rem;
     font-weight: 600;
     padding: 5px 0;
     border-radius: 10px;
-    transition: color 0.15s ease, background 0.15s ease;
   }
-  .nav-item.active { color: var(--primary); background: rgba(15, 118, 110, 0.08); }
 
+  .nav-link.active {
+    color: var(--primary);
+    background: rgba(15, 118, 110, 0.08);
+  }
+
+  /* ===== TOAST & MODAL CEK LINK ===== */
   .toast {
     position: fixed;
     left: 0;
@@ -478,22 +652,27 @@
     z-index: 80;
     text-align: center;
   }
-  .toast.show { opacity: 1; transform: translateY(0); }
 
-  .sheet-backdrop {
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .modal {
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 90;
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: flex-end;
+    z-index: 90;
   }
-  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-  .sheet-panel {
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-sheet {
     width: 100%;
     max-width: 480px;
     max-height: 82vh;
@@ -504,10 +683,30 @@
     display: flex;
     flex-direction: column;
   }
-  .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: #cbd5e1; margin: 0 auto 10px; flex-shrink: 0; }
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
-  .sheet-head h2 { font-size: 0.96rem; font-weight: 700; }
-  .sheet-close {
+
+  .handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: #cbd5e1;
+    margin: 0 auto 10px;
+    flex-shrink: 0;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  .modal-head h2 {
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .close-btn {
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -517,30 +716,92 @@
     font-size: 1.15rem;
     cursor: pointer;
   }
-  .sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .manual-copy-wrap {
+
+  .modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .manual-copy {
     display: none;
     background: #f8fafc;
-    border: 1px solid var(--border-soft);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 10px;
     margin-bottom: 10px;
   }
-  .manual-copy-wrap.visible { display: block; }
-  .manual-copy-wrap label { font-size: 0.7rem; font-weight: 700; color: #334155; display: block; margin-bottom: 4px; }
-  .manual-copy-wrap input { width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 9px; font-size: 0.74rem; color: var(--text-main); background: #fff; }
-  .link-row { border: 1px solid var(--border-soft); border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; }
-  .link-row-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
-  .link-row-title { font-size: 0.79rem; font-weight: 700; }
-  .link-status { font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #dcfce7; color: #166534; white-space: nowrap; }
-  .link-status.warn { background: #fef3c7; color: #92400e; }
-  .link-status.err { background: #fee2e2; color: #991b1b; }
-  .link-row-url { font-size: 0.67rem; color: var(--text-muted); word-break: break-all; margin-bottom: 7px; }
-  .link-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .mini-btn {
+
+  .manual-copy.show {
+    display: block;
+  }
+
+  .manual-copy label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .manual-copy input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-size: 0.74rem;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .link-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+
+  .link-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .link-title {
+    font-size: 0.79rem;
+    font-weight: 700;
+  }
+
+  .tag-ok, .tag-warn, .tag-err {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .tag-ok   { background: #dcfce7; color: #166534; }
+  .tag-warn { background: #fef3c7; color: #92400e; }
+  .tag-err  { background: #fee2e2; color: #991b1b; }
+
+  .link-url {
+    font-size: 0.67rem;
+    color: var(--muted);
+    word-break: break-all;
+    margin-bottom: 7px;
+  }
+
+  .link-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip-btn {
     padding: 5px 10px;
     border-radius: 8px;
-    border: 1px solid var(--border-soft);
+    border: 1px solid var(--border);
     background: #f8fafc;
     color: #1e293b;
     font-size: 0.69rem;
@@ -548,313 +809,360 @@
     text-decoration: none;
     cursor: pointer;
   }
-  .mini-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-  :focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+  .chip-btn.main {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+  }
 
   @media (max-width: 360px) {
-    .app-grid { gap: 14px 3px; padding: 14px 4px; }
-    .icon-box { width: 46px; height: 46px; border-radius: 13px; }
-    .app-label { font-size: 0.59rem; }
+    .grid {
+      gap: 14px 3px;
+      padding: 14px 4px;
+    }
+    .squircle {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+    }
+    .tile-label {
+      font-size: 0.59rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
 <body>
-<div class="app-shell" id="top">
-  <header class="app-header">
-    <div class="header-meta">
-      <span class="date-pill"><span class="status-dot"></span><span id="currentDate">Portal Resmi Yasira</span></span>
-      <div class="header-actions">
-        <button type="button" class="header-icon-btn" id="openLinksBtn" aria-label="Cek Link" title="Cek &amp; Salin Link">
+
+<div class="app" id="top">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="top-bar">
+      <span class="date-pill"><span class="dot-live"></span><span id="currentDate">Portal Resmi Yasira</span></span>
+      <div class="top-btns">
+        <button type="button" class="top-btn" id="btnOpenLinks" aria-label="Cek Daftar Link" title="Cek &amp; Salin Link">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         </button>
-        <button type="button" class="header-icon-btn" id="sharePortalBtn" aria-label="Bagikan Portal" title="Bagikan Portal">
+        <button type="button" class="top-btn" id="btnShare" aria-label="Bagikan Portal" title="Bagikan Portal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
       </div>
     </div>
-    <div class="brand-row">
-      <div class="logo-badge">
+
+    <div class="brand">
+      <div class="logo-box">
         <img id="schoolLogo" src="https://static.wixstatic.com/media/36982b_11f570f50d33410598bc66431820c4a1~mv2.png/v1/fill/w_105,h_105,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202023-10-22%20at%2009_23_edite.png" alt="Logo MTs Raudhotushibyan" referrerpolicy="no-referrer">
         <div class="logo-fallback" id="logoFallback" aria-hidden="true">MR</div>
       </div>
-      <div class="brand-text">
+      <div class="brand-info">
         <h1>Media Center Yasira</h1>
         <p>MTsS Raudhotushibyan &bull; Nagrak, Sukabumi</p>
       </div>
     </div>
   </header>
 
-  <nav class="social-strip" aria-label="Media Sosial Yasira">
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="social-btn soc-ig" data-link-key="instagram" data-label="Instagram" title="Instagram" aria-label="Instagram">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  <!-- STRIP MEDIA SOSIAL -->
+  <nav class="socials" aria-label="Media Sosial Yasira">
+    <a class="social s-ig" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="instagram" data-label="Instagram" title="Instagram" aria-label="Instagram">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
     </a>
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="social-btn soc-fb" data-link-key="facebook" data-label="Facebook" title="Facebook" aria-label="Facebook">
+    <a class="social s-fb" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="facebook" data-label="Facebook" title="Facebook" aria-label="Facebook">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
     </a>
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="social-btn soc-tw" data-link-key="twitter" data-label="X / Twitter" title="X / Twitter" aria-label="X / Twitter">
+    <a class="social s-x" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="twitter" data-label="X / Twitter" title="X / Twitter" aria-label="X / Twitter">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="social-btn soc-yt" data-link-key="youtube" data-label="YouTube" title="YouTube" aria-label="YouTube">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+    <a class="social s-yt" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="youtube" data-label="YouTube" title="YouTube" aria-label="YouTube">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
     </a>
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="social-btn soc-tt" data-link-key="tiktok" data-label="TikTok" title="TikTok" aria-label="TikTok">
+    <a class="social s-tt" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="tiktok" data-label="TikTok" title="TikTok" aria-label="TikTok">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
     </a>
-    <a href="https://api.whatsapp.com/send?phone=6281234567890" target="_blank" rel="noopener noreferrer" class="social-btn soc-wa" data-link-key="whatsapp" data-label="WhatsApp" title="WhatsApp" aria-label="WhatsApp">
+    <a class="social s-wa" href="https://api.whatsapp.com/send?phone=6281234567890" target="_blank" rel="noopener noreferrer" data-key="whatsapp" data-label="WhatsApp" title="WhatsApp" aria-label="WhatsApp">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
     </a>
   </nav>
 
-  <section class="section-wrap">
-    <div class="section-title">
+  <!-- SOROTAN UTAMA -->
+  <section class="section">
+    <div class="section-head">
       <span>Sorotan Utama</span>
-      <span class="section-badge">Geser &rarr;</span>
+      <span class="pill">Geser &rarr;</span>
     </div>
-    <div class="banner-slider" id="bannerSlider">
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="info-card card-teal" data-link-key="ppdb" data-label="Info PPDB">
-        <div>
-          <span class="info-tag">Info PPDB</span>
+    <div class="slider" id="bannerSlider">
+      <a class="slide-card c-teal" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="ppdb" data-label="Info PPDB">
+        <div class="slide-text">
+          <span class="slide-tag">Info PPDB</span>
           <h3>Pendaftaran Siswa Baru</h3>
           <p>Syarat, jadwal seleksi &amp; formulir online.</p>
         </div>
-        <div class="info-illus" aria-hidden="true">
+        <div class="slide-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </div>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" class="info-card card-amber" data-link-key="pengumuman" data-label="Pengumuman">
-        <div>
-          <span class="info-tag">Pengumuman</span>
+      <a class="slide-card c-amber" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" data-key="pengumuman" data-label="Pengumuman">
+        <div class="slide-text">
+          <span class="slide-tag">Pengumuman</span>
           <h3>Edaran &amp; Info Akademik</h3>
           <p>Lihat pengumuman resmi madrasah.</p>
         </div>
-        <div class="info-illus" aria-hidden="true">
+        <div class="slide-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </div>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/agenda" target="_blank" rel="noopener noreferrer" class="info-card card-indigo" data-link-key="agenda" data-label="Agenda Kegiatan">
-        <div>
-          <span class="info-tag">Agenda</span>
+      <a class="slide-card c-indigo" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/agenda" target="_blank" rel="noopener noreferrer" data-key="agenda" data-label="Agenda Kegiatan">
+        <div class="slide-text">
+          <span class="slide-tag">Agenda</span>
           <h3>Agenda Kegiatan Yasira</h3>
           <p>Jadwal belajar dan agenda bulanan.</p>
         </div>
-        <div class="info-illus" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="slide-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
       </a>
     </div>
-    <div class="slider-dots" id="sliderDots" aria-label="Pilih sorotan">
-      <button type="button" class="slider-dot active" data-slide="0" aria-label="Sorotan 1"></button>
-      <button type="button" class="slider-dot" data-slide="1" aria-label="Sorotan 2"></button>
-      <button type="button" class="slider-dot" data-slide="2" aria-label="Sorotan 3"></button>
+    <div class="dots" id="sliderDots" aria-label="Indikator sorotan">
+      <button type="button" class="dot active" data-slide="0" aria-label="Sorotan 1"></button>
+      <button type="button" class="dot" data-slide="1" aria-label="Sorotan 2"></button>
+      <button type="button" class="dot" data-slide="2" aria-label="Sorotan 3"></button>
     </div>
   </section>
 
-  <section class="section-wrap" id="layanan">
-    <div class="section-title">
+  <!-- GRID 16 LAYANAN (4x4 ALA IOS) -->
+  <section class="section" id="layanan">
+    <div class="section-head">
       <span>Informasi Umum &amp; Layanan</span>
-      <span class="section-badge" id="menuCount">16 menu</span>
+      <span class="pill" id="menuCount">16 menu</span>
     </div>
 
-    <div class="search-box">
-      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="menuSearch" class="search-input" placeholder="Cari layanan (PPDB, SEBIDUK RS, Aplaum, daring)..." autocomplete="off" aria-label="Cari layanan">
-      <button type="button" id="clearSearch" class="search-clear" aria-label="Hapus pencarian">&times;</button>
+    <div class="search">
+      <svg class="search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="menuSearch" placeholder="Cari layanan (PPDB, SEBIDUK RS, Aplaum, daring)..." autocomplete="off" aria-label="Cari layanan">
+      <button type="button" class="search-clear" id="clearSearch" aria-label="Hapus pencarian">&times;</button>
     </div>
 
-    <div class="app-grid" id="appGrid">
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="berita" data-label="Berita Tentang Kita" data-keywords="berita artikel kabar info terbaru">
-        <div class="icon-box g-blue"><span class="badge-notif">Baru</span>
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+    <div class="grid" id="appGrid">
+      <!-- 1 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="berita" data-label="Berita Tentang Kita" data-keywords="berita artikel kabar info terbaru">
+        <div class="squircle g-blue">
+          <span class="badge">Baru</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
         </div>
-        <span class="app-label">Berita Tentang Kita</span>
+        <span class="tile-label">Berita Tentang Kita</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="aktivitas" data-label="Aktivitas Terbaru" data-keywords="aktivitas aktifitas kegiatan event">
-        <div class="icon-box g-orange">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <!-- 2 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="aktivitas" data-label="Aktivitas Terbaru" data-keywords="aktivitas aktifitas kegiatan event">
+        <div class="squircle g-orange">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <span class="app-label">Aktivitas Terbaru</span>
+        <span class="tile-label">Aktivitas Terbaru</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/tenaga-pendidik" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="pendidik" data-label="Profil &amp; Pendidik" data-keywords="profil guru pendidik staf kepala sekolah">
-        <div class="icon-box g-teal">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <!-- 3 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/tenaga-pendidik" target="_blank" rel="noopener noreferrer" data-key="pendidik" data-label="Profil &amp; Pendidik" data-keywords="profil guru pendidik staf kepala sekolah">
+        <div class="squircle g-teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <span class="app-label">Profil &amp; Pendidik</span>
+        <span class="tile-label">Profil &amp; Pendidik</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="ppdb" data-label="Pendaftaran Siswa Baru" data-keywords="ppdb daftar siswa baru formulir">
-        <div class="icon-box g-emerald"><span class="badge-notif open">Buka</span>
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      <!-- 4 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="ppdb" data-label="Pendaftaran Siswa Baru" data-keywords="ppdb daftar siswa baru formulir">
+        <div class="squircle g-emerald">
+          <span class="badge open">Buka</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
         </div>
-        <span class="app-label">Pendaftaran Siswa Baru</span>
+        <span class="tile-label">Pendaftaran Siswa Baru</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="sebiduk" data-label="SEBIDUK RS" title="SEBIDUK RS (Buku Induk Digital)" data-keywords="sebiduk buku induk siswa klapper rdm digital">
-        <div class="icon-box g-indigo">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <!-- 5 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="sebiduk" data-label="SEBIDUK RS" title="SEBIDUK RS (Buku Induk Digital)" data-keywords="sebiduk buku induk siswa klapper rdm digital">
+        <div class="squircle g-indigo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
-        <span class="app-label">SEBIDUK RS</span>
+        <span class="tile-label">SEBIDUK RS</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="komunitas" data-label="Komunitas Pelajar" data-keywords="komunitas pelajar osis ekskul pramuka">
-        <div class="icon-box g-purple">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <!-- 6 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="komunitas" data-label="Komunitas Pelajar" data-keywords="komunitas pelajar osis ekskul pramuka">
+        <div class="squircle g-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-        <span class="app-label">Komunitas Pelajar</span>
+        <span class="tile-label">Komunitas Pelajar</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/alumni" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="alumni" data-label="Alumni" data-keywords="alumni lulusan angkatan">
-        <div class="icon-box g-cyan">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <!-- 7 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/alumni" target="_blank" rel="noopener noreferrer" data-key="alumni" data-label="Alumni" data-keywords="alumni lulusan angkatan">
+        <div class="squircle g-cyan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </div>
-        <span class="app-label">Alumni</span>
+        <span class="tile-label">Alumni</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="pengumuman" data-label="Pengumuman" data-keywords="pengumuman edaran surat akademik">
-        <div class="icon-box g-amber">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <!-- 8 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" data-key="pengumuman" data-label="Pengumuman" data-keywords="pengumuman edaran surat akademik">
+        <div class="squircle g-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </div>
-        <span class="app-label">Pengumuman</span>
+        <span class="tile-label">Pengumuman</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/yasira-peduli" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="donasi" data-label="Yasira Peduli" data-keywords="yasira peduli donasi infaq sedekah">
-        <div class="icon-box g-rose">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <!-- 9 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/yasira-peduli" target="_blank" rel="noopener noreferrer" data-key="donasi" data-label="Yasira Peduli" data-keywords="yasira peduli donasi infaq sedekah">
+        <div class="squircle g-rose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
-        <span class="app-label">Yasira Peduli</span>
+        <span class="tile-label">Yasira Peduli</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/general-5" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="uem" data-label="Unit Ekonomi Madrasah" data-keywords="uem ekonomi koperasi kantin usaha">
-        <div class="icon-box g-lime">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <!-- 10 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/general-5" target="_blank" rel="noopener noreferrer" data-key="uem" data-label="Unit Ekonomi Madrasah" data-keywords="uem ekonomi koperasi kantin usaha">
+        <div class="squircle g-lime">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
         </div>
-        <span class="app-label">Unit Ekonomi Madrasah</span>
+        <span class="tile-label">Unit Ekonomi Madrasah</span>
       </a>
-      <a href="https://photos.google.com/" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="foto" data-label="Foto Favorit Minggu Ini" data-keywords="foto galeri album dokumentasi">
-        <div class="icon-box g-pink">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <!-- 11 -->
+      <a class="tile" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer" data-key="foto" data-label="Foto Favorit Minggu Ini" data-keywords="foto galeri album dokumentasi">
+        <div class="squircle g-pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </div>
-        <span class="app-label">Foto Favorit Minggu Ini</span>
+        <span class="tile-label">Foto Favorit Minggu Ini</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="pembayaran" data-label="Dompet Pembayaran" data-keywords="dompet pembayaran bayar spp qris tagihan wallet keuangan transfer">
-        <div class="icon-box g-wallet">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+      <!-- 12 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="pembayaran" data-label="Dompet Pembayaran" data-keywords="dompet pembayaran bayar spp qris tagihan wallet keuangan transfer">
+        <div class="squircle g-wallet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
         </div>
-        <span class="app-label">Dompet Pembayaran</span>
+        <span class="tile-label">Dompet Pembayaran</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="bendahara" data-label="Buku Bendahara" data-keywords="buku bendahara keuangan kas bos laporan">
-        <div class="icon-box g-slate">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v8"/><path d="M14 8a2 2 0 0 0-4 0c0 2 4 1.5 4 4a2 2 0 0 1-4 0"/></svg>
+      <!-- 13 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="bendahara" data-label="Buku Bendahara" data-keywords="buku bendahara keuangan kas bos laporan">
+        <div class="squircle g-slate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="16" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg>
         </div>
-        <span class="app-label">Buku Bendahara</span>
+        <span class="tile-label">Buku Bendahara</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="aplaum" data-label="Aplaum" title="Aplaum (Aplikasi Administrasi Ujian Madrasah)" data-keywords="aplaum aplikasi ujian madrasah administrasi asesmen panitia">
-        <div class="icon-box g-red">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+      <!-- 14 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="aplaum" data-label="Aplaum" title="Aplaum (Aplikasi Administrasi Ujian Madrasah)" data-keywords="aplaum aplikasi ujian madrasah administrasi asesmen panitia">
+        <div class="squircle g-red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
         </div>
-        <span class="app-label">Aplaum</span>
+        <span class="tile-label">Aplaum</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="studentActivity" data-label="Student Activity" data-keywords="student activity kegiatan siswa prestasi lomba">
-        <div class="icon-box g-sky">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <!-- 15 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="studentActivity" data-label="Student Activity" data-keywords="student activity kegiatan siswa prestasi lomba">
+        <div class="squircle g-sky">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         </div>
-        <span class="app-label">Student Activity</span>
+        <span class="tile-label">Student Activity</span>
       </a>
-      <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" class="app-item" data-link-key="daring" data-label="Pembelajaran Daring" data-keywords="pembelajaran daring elearning e-learning online belajar kelas cbt">
-        <div class="icon-box g-daring">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" ry="2"/><line x1="2" y1="20" x2="22" y2="20"/><polygon points="10.5 7.5 10.5 12.5 15 10 10.5 7.5" fill="currentColor" stroke="none"/></svg>
+      <!-- 16 -->
+      <a class="tile" href="https://mtsraudhotushibyan.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer" data-key="daring" data-label="Pembelajaran Daring" data-keywords="pembelajaran daring elearning e-learning online belajar kelas cbt">
+        <div class="squircle g-daring">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><polygon points="10.5 7.5 10.5 12.5 15 10 10.5 7.5" fill="currentColor" stroke="none"/></svg>
         </div>
-        <span class="app-label">Pembelajaran Daring</span>
+        <span class="tile-label">Pembelajaran Daring</span>
       </a>
 
-      <div class="empty-state" id="emptyState">
+      <div class="empty" id="emptyState">
         <p>Menu tidak ditemukan.</p>
-        <button type="button" class="btn-reset" id="resetSearchBtn">Tampilkan Semua</button>
+        <button type="button" class="btn-primary" id="btnResetSearch">Tampilkan Semua</button>
       </div>
     </div>
   </section>
 
-  <section class="section-wrap">
-    <div class="help-banner">
-      <div class="help-banner-text">
+  <!-- BANTUAN CEK LINK -->
+  <section class="section">
+    <div class="help-card">
+      <div class="help-text">
         <strong>Cek alamat tautan menu</strong>
         Lihat daftar URL atau salin langsung jika perlu.
       </div>
-      <button type="button" class="help-banner-btn" id="openLinksBannerBtn">Cek Link</button>
+      <button type="button" class="help-btn" id="btnOpenLinksBanner">Cek Link</button>
     </div>
   </section>
 
-  <footer class="app-footer" hidden aria-hidden="true">
-    <strong>&copy; <span id="currentYear">2026</span> Media Center Yasira</strong><br>
-    MTsS Raudhotushibyan &bull; Nagrak, Sukabumi<br>
-    Mode buka aktif: <span id="activeModeLabel">Tab Baru</span>
-  </footer>
-
+  <!-- NAVIGASI BAWAH -->
   <nav class="bottom-nav" aria-label="Navigasi Utama">
-    <a href="#top" class="nav-item active" data-nav="home">
+    <a class="nav-link active" href="#top" data-nav="home">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Beranda</span>
     </a>
-    <a href="#layanan" class="nav-item" data-nav="layanan">
+    <a class="nav-link" href="#layanan" data-nav="layanan">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       <span>Layanan</span>
     </a>
-    <a href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" class="nav-item" data-link-key="pengumuman" data-label="Pengumuman">
+    <a class="nav-link" href="https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman" target="_blank" rel="noopener noreferrer" data-key="pengumuman" data-label="Pengumuman">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Info</span>
     </a>
-    <a href="https://api.whatsapp.com/send?phone=6281234567890" target="_blank" rel="noopener noreferrer" class="nav-item" data-link-key="whatsapp" data-label="WhatsApp Admin">
+    <a class="nav-link" href="https://api.whatsapp.com/send?phone=6281234567890" target="_blank" rel="noopener noreferrer" data-key="whatsapp" data-label="WhatsApp Admin">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
       <span>Hubungi</span>
     </a>
   </nav>
 </div>
 
+<!-- TOAST -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="sheet-backdrop" id="linkSheet" aria-hidden="true">
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="linkSheetTitle">
-    <div class="sheet-handle"></div>
-    <div class="sheet-head">
-      <h2 id="linkSheetTitle">Daftar &amp; Cek Tautan</h2>
-      <button type="button" class="sheet-close" id="closeSheetBtn" aria-label="Tutup">&times;</button>
+<!-- MODAL DAFTAR & CEK LINK -->
+<div class="modal" id="linkModal" aria-hidden="true">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="handle"></div>
+    <div class="modal-head">
+      <h2 id="modalTitle">Daftar &amp; Cek Tautan</h2>
+      <button type="button" class="close-btn" id="btnCloseModal" aria-label="Tutup">&times;</button>
     </div>
-    <div class="sheet-body">
-      <div class="manual-copy-wrap" id="manualCopyWrap">
-        <label for="manualCopyInput">Salin manual (tekan &amp; tahan lalu Salin):</label>
+    <div class="modal-body">
+      <div class="manual-copy" id="manualCopyBox">
+        <label for="manualCopyInput">Salin manual (tekan &amp; tahan lalu pilih Salin):</label>
         <input type="text" id="manualCopyInput" readonly>
       </div>
-      <div id="linkList"></div>
+      <div id="linkDirectory"></div>
     </div>
   </div>
 </div>
 
 <script>
-(function () {
-  /* === CUKUP EDIT NOMOR WHATSAPP & SEMUA TAUTAN DI SINI === */
-  var APP_CONFIG = {
-    whatsappNumber: "6281234567890",
-    whatsappMessage: "Assalamu'alaikum, saya ingin bertanya informasi mengenai MTsS Raudhotushibyan (Yasira).",
-    urls: {
-      website: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      instagram: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      facebook: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      twitter: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      youtube: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      tiktok: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      berita: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      aktivitas: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      pendidik: "https://mtsraudhotushibyan.wixsite.com/my-site-1/tenaga-pendidik",
-      ppdb: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      sebiduk: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      agenda: "https://mtsraudhotushibyan.wixsite.com/my-site-1/agenda",
-      komunitas: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      alumni: "https://mtsraudhotushibyan.wixsite.com/my-site-1/alumni",
-      pengumuman: "https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman",
-      donasi: "https://mtsraudhotushibyan.wixsite.com/my-site-1/yasira-peduli",
-      uem: "https://mtsraudhotushibyan.wixsite.com/my-site-1/general-5",
-      foto: "https://photos.google.com/",
-      pembayaran: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      bendahara: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      aplaum: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      studentActivity: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
-      daring: "https://mtsraudhotushibyan.wixsite.com/my-site-1"
-    }
-  };
+/* =====================================================================
+   PENGATURAN UTAMA - CUKUP EDIT NOMOR WHATSAPP & DAFTAR LINK DI SINI
+   (Jangan hapus tanda kutip ganda "..." atau koma , di akhir baris)
+   ===================================================================== */
+var CONFIG = {
+  whatsappNumber: "6281234567890",
+  whatsappMessage: "Assalamu'alaikum, saya ingin bertanya informasi mengenai MTsS Raudhotushibyan (Yasira).",
+  urls: {
+    website: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    instagram: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    facebook: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    twitter: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    youtube: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    tiktok: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    berita: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    aktivitas: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    pendidik: "https://mtsraudhotushibyan.wixsite.com/my-site-1/tenaga-pendidik",
+    ppdb: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    sebiduk: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    agenda: "https://mtsraudhotushibyan.wixsite.com/my-site-1/agenda",
+    komunitas: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    alumni: "https://mtsraudhotushibyan.wixsite.com/my-site-1/alumni",
+    pengumuman: "https://mtsraudhotushibyan.wixsite.com/my-site-1/pengumuman",
+    donasi: "https://mtsraudhotushibyan.wixsite.com/my-site-1/yasira-peduli",
+    uem: "https://mtsraudhotushibyan.wixsite.com/my-site-1/general-5",
+    foto: "https://photos.google.com/",
+    pembayaran: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    bendahara: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    aplaum: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    studentActivity: "https://mtsraudhotushibyan.wixsite.com/my-site-1",
+    daring: "https://mtsraudhotushibyan.wixsite.com/my-site-1"
+  }
+};
 
+(function () {
   var DIRECTORY = [
     ["website", "Website Utama Yasira"],
     ["berita", "Berita Tentang Kita"],
@@ -882,78 +1190,62 @@
     ["tiktok", "TikTok"]
   ];
 
-  function trimStr(v) {
-    return String(v == null ? "" : v).replace(/^\s+|\s+$/g, "");
+  function trim(val) {
+    return String(val == null ? "" : val).replace(/^\s+|\s+$/g, "");
   }
 
   function normalizeUrl(raw) {
-    var u = trimStr(raw);
-    if (!u) return "";
-    if (/^(https?:\/\/|mailto:|tel:)/i.test(u)) return u;
-    if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(u)) {
-      return "https://" + u;
+    var s = trim(raw);
+    if (!s) return "";
+    if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) return s;
+    if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(s)) {
+      return "https://" + s;
     }
-    return u;
+    return s;
   }
 
-  function isSafeUrl(u) {
-    var s = trimStr(u);
+  function isValidUrl(url) {
+    var s = trim(url);
     if (!s || /\s/.test(s)) return false;
-    if (/^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(s)) return true;
-    if (/^https?:\/\/localhost(:\d+)?(\/.*)?$/i.test(s)) return true;
+    if (/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(s)) return true;
     if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(s)) return true;
     if (/^tel:\+?[0-9-]{6,}$/.test(s)) return true;
     return false;
   }
 
-  function buildWaUrl() {
-    var d = String(APP_CONFIG.whatsappNumber || "").replace(/\D/g, "");
-    if (!d) return "";
-    if (d.charAt(0) === "0") {
-      d = "62" + d.slice(1);
-    }
-    if (d.length < 9) return "";
-    var msg = trimStr(APP_CONFIG.whatsappMessage);
-    var url = "https://api.whatsapp.com/send?phone=" + d;
+  function getWhatsAppUrl() {
+    var digits = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.charAt(0) === "0") digits = "62" + digits.slice(1);
+    if (digits.length < 9) return "";
+    var url = "https://api.whatsapp.com/send?phone=" + digits;
+    var msg = trim(CONFIG.whatsappMessage);
     if (msg) url += "&text=" + encodeURIComponent(msg);
     return url;
   }
 
-  function getUrl(key) {
-    if (key === "whatsapp") return buildWaUrl();
-    return normalizeUrl(APP_CONFIG.urls ? APP_CONFIG.urls[key] : "");
+  function resolveUrl(key) {
+    if (key === "whatsapp") return getWhatsAppUrl();
+    return normalizeUrl(CONFIG.urls ? CONFIG.urls[key] : "");
   }
 
   function getStatus(key, url) {
-    if (!isSafeUrl(url)) return { text: "Belum valid", cls: "err" };
-    if (/editor\.wix\.com/i.test(url)) {
-      return { text: "Link editor!", cls: "err" };
-    }
+    if (!isValidUrl(url)) return { text: "Belum valid", cls: "tag-err" };
+    if (/editor\.wix\.com/i.test(url)) return { text: "Link editor!", cls: "tag-err" };
     if (key === "whatsapp") {
-      var cleanWa = String(APP_CONFIG.whatsappNumber || "").replace(/\D/g, "");
-      if (cleanWa.charAt(0) === "0") cleanWa = "62" + cleanWa.slice(1);
-      if (cleanWa === "6281234567890") return { text: "No. contoh", cls: "warn" };
+      var d = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+      if (d.charAt(0) === "0") d = "62" + d.slice(1);
+      if (d === "6281234567890") return { text: "No. contoh", cls: "tag-warn" };
+      return { text: "Siap", cls: "tag-ok" };
     }
     if (key === "foto" && /photos\.google\.com/i.test(url) && !/\/share\//i.test(url)) {
-      return { text: "Ganti album publik", cls: "warn" };
+      return { text: "Perlu album publik", cls: "tag-warn" };
     }
-    var home = normalizeUrl(APP_CONFIG.urls ? APP_CONFIG.urls.website : "").replace(/\/+$/, "").toLowerCase();
-    var target = url.replace(/\/+$/, "").toLowerCase();
-    if (home && key !== "website" && key !== "whatsapp" && target === home) {
-      return { text: "Ke beranda", cls: "warn" };
+    var home = normalizeUrl(CONFIG.urls ? CONFIG.urls.website : "").replace(/\/+$/, "").toLowerCase();
+    if (home && key !== "website" && url.replace(/\/+$/, "").toLowerCase() === home) {
+      return { text: "Ke beranda", cls: "tag-warn" };
     }
-    return { text: "Siap", cls: "" };
-  }
-
-  function getShareUrl() {
-    try {
-      var proto = window.location.protocol;
-      var host = window.location.hostname || "";
-      if ((proto === "http:" || proto === "https:") && !/editor\.wix\.com/i.test(host) && !/filesusr\.com/i.test(host)) {
-        return window.location.href.split("#")[0];
-      }
-    } catch (e) {}
-    return getUrl("website");
+    return { text: "Siap", cls: "tag-ok" };
   }
 
   var toastEl = document.getElementById("toast");
@@ -963,10 +1255,12 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2200);
   }
 
-  function copyText(text, onDone) {
+  function copyText(text, done) {
     var ok = false;
     try {
       var ta = document.createElement("textarea");
@@ -985,255 +1279,299 @@
     } catch (e) {
       ok = false;
     }
-    if (ok) { onDone(true); return; }
+    if (ok) { done(true); return; }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { onDone(true); }, function () { onDone(false); });
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
         return;
       }
     } catch (e2) {}
-    onDone(false);
+    done(false);
   }
 
-  /* Tanggal & tahun otomatis */
-  var now = new Date();
-  var yrEl = document.getElementById("currentYear");
-  if (yrEl) yrEl.textContent = String(now.getFullYear());
-  var dtEl = document.getElementById("currentDate");
-  if (dtEl) {
+  /* 1. Tanggal hari ini */
+  var dateEl = document.getElementById("currentDate");
+  if (dateEl) {
     try {
-      dtEl.textContent = new Intl.DateTimeFormat("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(now);
+      dateEl.textContent = new Intl.DateTimeFormat("id-ID", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(new Date());
     } catch (e) {}
   }
 
-  /* Fallback logo */
+  /* 2. Fallback logo otomatis */
   var logoImg = document.getElementById("schoolLogo");
   var logoFb = document.getElementById("logoFallback");
-  function showFb() {
+  function showFallback() {
     if (logoImg) logoImg.style.display = "none";
     if (logoFb) logoFb.style.display = "flex";
   }
   if (logoImg) {
-    logoImg.addEventListener("error", showFb);
-    if (logoImg.complete && logoImg.naturalWidth === 0) showFb();
+    logoImg.addEventListener("error", showFallback);
+    if (logoImg.complete && logoImg.naturalWidth === 0) showFallback();
   }
 
-  /* Terapkan tautan aman */
-  var links = document.querySelectorAll("a[data-link-key]");
-  for (var i = 0; i < links.length; i++) {
+  /* 3. Pasang semua tautan dari CONFIG */
+  var anchors = document.querySelectorAll("a[data-key]");
+  for (var i = 0; i < anchors.length; i++) {
     (function (a) {
-      var key = a.getAttribute("data-link-key");
+      var key = a.getAttribute("data-key");
       var label = a.getAttribute("data-label") || "halaman";
-      var url = getUrl(key);
-      if (isSafeUrl(url)) {
+      var url = resolveUrl(key);
+      if (isValidUrl(url)) {
         a.setAttribute("href", url);
         a.setAttribute("target", "_blank");
         a.setAttribute("rel", "noopener noreferrer");
-        a.removeAttribute("aria-disabled");
-      } else {
-        a.removeAttribute("href");
-        a.setAttribute("aria-disabled", "true");
       }
-      a.addEventListener("click", function (e) {
-        if (!isSafeUrl(a.getAttribute("href"))) {
-          e.preventDefault();
-          showToast("Tautan " + label + " belum valid.");
-          return;
-        }
+      a.addEventListener("click", function () {
         showToast("Membuka " + label + "...");
       });
-    })(links[i]);
+    })(anchors[i]);
   }
 
-  /* Slider indikator */
+  /* 4. Slider & indikator titik */
   var slider = document.getElementById("bannerSlider");
-  var dots = document.querySelectorAll(".slider-dot");
-  var cards = slider ? slider.querySelectorAll(".info-card") : [];
+  var dots = document.querySelectorAll("#sliderDots .dot");
+  var slides = slider ? slider.querySelectorAll(".slide-card") : [];
+
   function syncDots() {
-    if (!slider || !cards.length) return;
-    var best = 0;
-    if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 4) {
-      best = cards.length - 1;
+    if (!slider || !slides.length) return;
+    var active = 0;
+    if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 6) {
+      active = slides.length - 1;
     } else {
-      var min = 999999;
-      for (var j = 0; j < cards.length; j++) {
-        var d = Math.abs((cards[j].offsetLeft - slider.offsetLeft) - slider.scrollLeft);
-        if (d < min) { min = d; best = j; }
+      var bestDist = Infinity;
+      for (var j = 0; j < slides.length; j++) {
+        var dist = Math.abs((slides[j].offsetLeft - slider.offsetLeft) - slider.scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          active = j;
+        }
       }
     }
-    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle("active", k === best);
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle("active", k === active);
+    }
   }
+
   if (slider) {
     slider.addEventListener("scroll", syncDots);
     for (var m = 0; m < dots.length; m++) {
       (function (dot, idx) {
         dot.addEventListener("click", function () {
-          if (!cards[idx]) return;
-          var targetLeft = cards[idx].offsetLeft - slider.offsetLeft;
+          if (!slides[idx]) return;
+          var x = slides[idx].offsetLeft - slider.offsetLeft;
           try {
-            slider.scrollTo({ left: targetLeft, behavior: "smooth" });
+            slider.scrollTo({ left: x, behavior: "smooth" });
           } catch (e) {
-            slider.scrollLeft = targetLeft;
+            slider.scrollLeft = x;
           }
         });
       })(dots[m], m);
     }
   }
 
-  /* Pencarian layanan */
-  var sInput = document.getElementById("menuSearch");
-  var sClear = document.getElementById("clearSearch");
-  var sReset = document.getElementById("resetSearchBtn");
+  /* 5. Pencarian menu */
+  var searchInput = document.getElementById("menuSearch");
+  var clearBtn = document.getElementById("clearSearch");
+  var resetBtn = document.getElementById("btnResetSearch");
   var emptyEl = document.getElementById("emptyState");
   var countEl = document.getElementById("menuCount");
-  var gridItems = document.querySelectorAll("#appGrid .app-item");
+  var tiles = document.querySelectorAll("#appGrid .tile");
 
-  function filterMenu() {
-    var q = sInput ? trimStr(sInput.value).toLowerCase() : "";
-    var vis = 0;
-    for (var n = 0; n < gridItems.length; n++) {
-      var it = gridItems[n];
-      var lbl = (it.getAttribute("data-label") || "").toLowerCase();
-      var kw = (it.getAttribute("data-keywords") || "").toLowerCase();
+  function applyFilter() {
+    var q = searchInput ? trim(searchInput.value).toLowerCase() : "";
+    var visible = 0;
+    for (var n = 0; n < tiles.length; n++) {
+      var tile = tiles[n];
+      var lbl = (tile.getAttribute("data-label") || "").toLowerCase();
+      var kw = (tile.getAttribute("data-keywords") || "").toLowerCase();
       var match = !q || lbl.indexOf(q) !== -1 || kw.indexOf(q) !== -1;
-      it.classList.toggle("is-hidden", !match);
-      if (match) vis++;
+      tile.classList.toggle("hidden", !match);
+      if (match) visible++;
     }
-    if (sClear) sClear.classList.toggle("visible", q.length > 0);
-    if (emptyEl) emptyEl.classList.toggle("visible", vis === 0);
-    if (countEl) countEl.textContent = vis + " menu";
+    if (clearBtn) clearBtn.classList.toggle("show", q.length > 0);
+    if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
+    if (countEl) countEl.textContent = visible + " menu";
   }
-  function clearMenu() { if (sInput) { sInput.value = ""; filterMenu(); sInput.focus(); } }
-  if (sInput) sInput.addEventListener("input", filterMenu);
-  if (sClear) sClear.addEventListener("click", clearMenu);
-  if (sReset) sReset.addEventListener("click", clearMenu);
 
-  /* Navigasi bawah aktif */
-  var navHome = document.querySelector('.nav-item[data-nav="home"]');
-  var navLay = document.querySelector('.nav-item[data-nav="layanan"]');
-  var laySec = document.getElementById("layanan");
-  function syncNav() {
-    if (!laySec || !navHome || !navLay) return;
-    var activeLay = (window.pageYOffset || document.documentElement.scrollTop || 0) + 120 >= laySec.offsetTop;
-    navHome.classList.toggle("active", !activeLay);
-    navLay.classList.toggle("active", activeLay);
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    applyFilter();
+    searchInput.focus();
   }
+
+  if (searchInput) searchInput.addEventListener("input", applyFilter);
+  if (clearBtn) clearBtn.addEventListener("click", clearSearch);
+  if (resetBtn) resetBtn.addEventListener("click", clearSearch);
+
+  /* 6. Status aktif navigasi bawah */
+  var navHome = document.querySelector('.nav-link[data-nav="home"]');
+  var navLayanan = document.querySelector('.nav-link[data-nav="layanan"]');
+  var layananSec = document.getElementById("layanan");
+
+  function syncNav() {
+    if (!navHome || !navLayanan || !layananSec) return;
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var inLayanan = scrollTop + 120 >= layananSec.offsetTop;
+    navHome.classList.toggle("active", !inLayanan);
+    navLayanan.classList.toggle("active", inLayanan);
+  }
+
   window.addEventListener("scroll", syncNav);
   if (navHome) {
     navHome.addEventListener("click", function () {
-      if (sInput && sInput.value) { sInput.value = ""; filterMenu(); }
-      if (navHome && navLay) { navHome.classList.add("active"); navLay.classList.remove("active"); }
-    });
-  }
-  if (navLay) {
-    navLay.addEventListener("click", function () {
-      if (navHome && navLay) { navHome.classList.remove("active"); navLay.classList.add("active"); }
+      if (searchInput && searchInput.value) {
+        searchInput.value = "";
+        applyFilter();
+      }
     });
   }
 
-  /* Panel Cek & Salin Link */
-  var sheet = document.getElementById("linkSheet");
-  var listEl = document.getElementById("linkList");
-  var manualWrap = document.getElementById("manualCopyWrap");
+  /* 7. Modal Cek & Salin Link */
+  var modal = document.getElementById("linkModal");
+  var dirEl = document.getElementById("linkDirectory");
+  var manualBox = document.getElementById("manualCopyBox");
   var manualInput = document.getElementById("manualCopyInput");
 
   function showManual(url) {
-    if (!manualWrap || !manualInput) return;
+    if (!manualBox || !manualInput) return;
     manualInput.value = url;
-    manualWrap.classList.add("visible");
+    manualBox.classList.add("show");
     manualInput.focus();
     manualInput.select();
   }
 
-  function renderLinks() {
-    if (!listEl) return;
-    listEl.innerHTML = "";
+  function renderDirectory() {
+    if (!dirEl) return;
+    dirEl.innerHTML = "";
     for (var p = 0; p < DIRECTORY.length; p++) {
       (function (entry) {
-        var key = entry[0], title = entry[1], url = getUrl(key);
+        var key = entry[0];
+        var title = entry[1];
+        var url = resolveUrl(key);
         var st = getStatus(key, url);
-        var row = document.createElement("div"); row.className = "link-row";
-        var hd = document.createElement("div"); hd.className = "link-row-head";
-        var tt = document.createElement("span"); tt.className = "link-row-title"; tt.textContent = title;
-        var bd = document.createElement("span");
-        bd.className = "link-status" + (st.cls ? " " + st.cls : "");
-        bd.textContent = st.text;
-        hd.appendChild(tt); hd.appendChild(bd);
-        var ut = document.createElement("div"); ut.className = "link-row-url"; ut.textContent = url || "(kosong)";
-        var act = document.createElement("div"); act.className = "link-row-actions";
-        if (isSafeUrl(url)) {
-          var ob = document.createElement("a");
-          ob.className = "mini-btn primary"; ob.href = url; ob.target = "_blank"; ob.rel = "noopener noreferrer"; ob.textContent = "Buka";
-          var cp = document.createElement("button");
-          cp.type = "button"; cp.className = "mini-btn"; cp.textContent = "Salin";
-          cp.addEventListener("click", function () {
+
+        var row = document.createElement("div");
+        row.className = "link-item";
+
+        var top = document.createElement("div");
+        top.className = "link-top";
+
+        var ttl = document.createElement("span");
+        ttl.className = "link-title";
+        ttl.textContent = title;
+
+        var badge = document.createElement("span");
+        badge.className = st.cls;
+        badge.textContent = st.text;
+
+        top.appendChild(ttl);
+        top.appendChild(badge);
+
+        var urlDiv = document.createElement("div");
+        urlDiv.className = "link-url";
+        urlDiv.textContent = url || "(kosong)";
+
+        var acts = document.createElement("div");
+        acts.className = "link-actions";
+
+        if (isValidUrl(url)) {
+          var openA = document.createElement("a");
+          openA.className = "chip-btn main";
+          openA.href = url;
+          openA.target = "_blank";
+          openA.rel = "noopener noreferrer";
+          openA.textContent = "Buka";
+
+          var copyB = document.createElement("button");
+          copyB.type = "button";
+          copyB.className = "chip-btn";
+          copyB.textContent = "Salin";
+          copyB.addEventListener("click", function () {
             copyText(url, function (ok) {
-              if (ok) { if (manualWrap) manualWrap.classList.remove("visible"); showToast("Link disalin."); }
-              else { showManual(url); showToast("Salin manual di kolom atas."); }
+              if (ok) {
+                if (manualBox) manualBox.classList.remove("show");
+                showToast("Link " + title + " disalin.");
+              } else {
+                showManual(url);
+                showToast("Salin manual di kolom atas.");
+              }
             });
           });
-          act.appendChild(ob); act.appendChild(cp);
+
+          acts.appendChild(openA);
+          acts.appendChild(copyB);
         }
-        row.appendChild(hd); row.appendChild(ut); row.appendChild(act);
-        listEl.appendChild(row);
+
+        row.appendChild(top);
+        row.appendChild(urlDiv);
+        row.appendChild(acts);
+        dirEl.appendChild(row);
       })(DIRECTORY[p]);
     }
   }
 
-  function openSheet() {
-    if (!sheet) return;
-    if (manualWrap) manualWrap.classList.remove("visible");
-    renderLinks();
-    sheet.classList.add("open");
-    sheet.setAttribute("aria-hidden", "false");
-  }
-  function closeSheet() {
-    if (!sheet) return;
-    sheet.classList.remove("open");
-    sheet.setAttribute("aria-hidden", "true");
+  function openModal() {
+    if (!modal) return;
+    if (manualBox) manualBox.classList.remove("show");
+    renderDirectory();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
   }
 
-  var openBtn1 = document.getElementById("openLinksBtn");
-  var openBtn2 = document.getElementById("openLinksBannerBtn");
-  var closeBtn = document.getElementById("closeSheetBtn");
-  var shareBtn = document.getElementById("sharePortalBtn");
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
 
-  if (openBtn1) openBtn1.addEventListener("click", openSheet);
-  if (openBtn2) openBtn2.addEventListener("click", openSheet);
-  if (closeBtn) closeBtn.addEventListener("click", closeSheet);
-  if (sheet) sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+  var btnLinks = document.getElementById("btnOpenLinks");
+  var btnLinksBanner = document.getElementById("btnOpenLinksBanner");
+  var btnClose = document.getElementById("btnCloseModal");
+  var btnShare = document.getElementById("btnShare");
+
+  if (btnLinks) btnLinks.addEventListener("click", openModal);
+  if (btnLinksBanner) btnLinksBanner.addEventListener("click", openModal);
+  if (btnClose) btnClose.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.keyCode === 27) && sheet && sheet.classList.contains("open")) {
-      closeSheet();
+    if ((e.key === "Escape" || e.keyCode === 27) && modal && modal.classList.contains("open")) {
+      closeModal();
     }
   });
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function () {
-      var u = getShareUrl();
-      if (!isSafeUrl(u)) { showToast("Tautan portal belum valid."); return; }
+
+  if (btnShare) {
+    btnShare.addEventListener("click", function () {
+      var shareUrl = resolveUrl("website");
+      try {
+        var proto = window.location.protocol;
+        var host = window.location.hostname || "";
+        if ((proto === "http:" || proto === "https:") && !/editor\.wix\.com|filesusr\.com/i.test(host)) {
+          shareUrl = window.location.href.split("#")[0];
+        }
+      } catch (e) {}
+
+      if (!isValidUrl(shareUrl)) {
+        showToast("Tautan belum siap dibagikan.");
+        return;
+      }
+
       try {
         if (navigator.share) {
           navigator.share({
             title: "Media Center Yasira - MTs Raudhotushibyan",
             text: "Portal informasi & layanan resmi MTsS Raudhotushibyan Nagrak, Sukabumi.",
-            url: u
+            url: shareUrl
           }).catch(function (err) {
             if (err && err.name === "AbortError") return;
-            copyText(u, function (ok) {
+            copyText(shareUrl, function (ok) {
               if (ok) showToast("Tautan portal disalin.");
-              else { openSheet(); showManual(u); showToast("Salin manual tautan portal."); }
-            });
-          });
-          return;
-        }
-      } catch (e) {}
-      copyText(u, function (ok) {
-        if (ok) showToast("Tautan portal disalin.");
-        else { openSheet(); showManual(u); showToast("Salin manual tautan portal."); }
-      });
-    });
-  }
-})();
-</script>
-</body>
-</html>
